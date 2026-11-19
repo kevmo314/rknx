@@ -1,0 +1,7 @@
+/build/
+/.venv*/
+__pycache__/
+*.bin
+*.rknn
+*.weight
+/tools/rknrv_cc_wrapper
