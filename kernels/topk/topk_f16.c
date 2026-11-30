@@ -13,6 +13,11 @@
  * maximum over the eligible scores. Measured on an RK1828 core, n = 2048: about 6 us per pass over the values;
  * rknrv_topk_argmax_f16 16 us when the score's maximum is in the top k, about 90 us otherwise; rknrv_topk_kth_f16
  * about 90 us.
+ *
+ * Single-core programs only. In an 8-core program (NpuNumberPerVrv 8: the cores share one vector unit) a call from
+ * core 0 never completed and the card needed a reset, as did an LMUL-4 build without register spills; short integer
+ * loops and single-register FP16 loops did run there. Rockchip's toolkit itself calls no vector library kernel
+ * inside its multi-core programs.
  */
 #include <stdint.h>
 #include <riscv_vector.h>
